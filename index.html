@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ooper &amp; operett – kordamine</title>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--tx:#1d1b20;--mut:#6b6670;--ac:#7a2e4d;--acx:#fff;--ok:#2e7d4f;--okb:#dff3e6;--no:#b3261e;--nob:#fbe3e1;--bd:#ddd6cc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17141a;--card:#241f29;--tx:#f1ecf4;--mut:#a69fae;--ac:#d98aab;--acx:#2a1420;--ok:#7fd6a0;--okb:#1d3a2a;--no:#ff9a92;--nob:#432220;--bd:#3a3340}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:4px 0 12px}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:10px}.tabs button{grid-column:span 2;padding:12px 4px;font-size:.9rem}#t4,#t5{grid-column:span 3}
+.tabs button{flex:1}
+button{font:inherit;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:14px;cursor:pointer;text-align:left}
+button.p{background:var(--ac);color:var(--acx);border-color:var(--ac);text-align:center;font-weight:600}
+.tabs button{text-align:center;font-weight:600}
+.tabs button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem}
+.q{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:20px;font-size:1.15rem;font-weight:600;margin-bottom:12px;min-height:90px}
+.opts{display:grid;gap:10px}
+.opts button.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.opts button.no{background:var(--nob);border-color:var(--no);color:var(--no)}
+.fb{min-height:24px;margin:12px 0;font-weight:600}
+.flip{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:28px 20px;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.2rem;font-weight:600;cursor:pointer;margin-bottom:12px}
+.flip.back{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.row{display:flex;gap:10px}.row button{flex:1;text-align:center;font-weight:600}
+.big{font-size:4rem;text-align:center;margin:10px 0;color:var(--ac);font-weight:800}
+.c{text-align:center}.mut{color:var(--mut)}
+.shake{animation:sk .35s}@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pg div{display:grid;gap:8px;align-content:start}.pg button{padding:12px 8px;font-size:.92rem;text-align:center}.pg button.sel{border-color:var(--ac);background:var(--ac);color:var(--acx)}.pg button.ok{background:var(--okb);border-color:var(--ok);color:var(--ok);opacity:.7}
+.cf{position:fixed;top:-30px;font-size:26px;animation:fall 2.6s linear forwards;pointer-events:none;z-index:9}@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+#zi{width:100%;font:inherit;font-size:1.1rem;padding:14px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx)}#zi:focus{outline:none;border-color:var(--ac)}
+#sx{margin:0 0 12px;font-size:.85rem}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>🎭 Ooper &amp; operett</h1>
+<div class="tabs"><button id="t1" class="on">🎯 Viktoriin</button><button id="t2">🃏 Kaardid</button><button id="t3">🔗 Seosta</button><button id="t4">⚡ Tõene/väär</button><button id="t5">✍️ Kirjuta</button></div><div class="meta" id="sx"></div>
+<div id="app"></div>
+</div>
+<script>
+var D=[
+["Mis on libreto?","Ooperi, operetti või muusikali tekst",["Ooperi noodikiri","Laulja soolonumber","Ooperi lavakujundus"]],
+["Kes on libretist?","Luuletaja või kirjanik, kes kirjutab ooperi teksti",["Orkestri dirigent","Ooperi helilooja","Lavakostüümide kunstnik"]],
+["Mis on aaria?","Orkestri saatel esitatav soololaul",["Kõnelähedane laulmine","Instrumentaalne avamäng","Kooriosa massistseenis"]],
+["Mis on retsitatiiv?","Kõnelähedane laulmine, mis järgib kõne rütmi ja intonatsiooni",["Orkestri saatel esitatav soololaul","Vaatustevaheline avamäng","Koori hinnang sündmustele"]],
+["Mis on intermezzo?","Ooperite vaatuste vahel olev instrumentaalne avamäng",["Ooperi esimene aaria","Kõnelähedane laul","Operetiloo tants"]],
+["Millega ooper algab?","Orkestri avamänguga",["Koori lauluga","Retsitatiiviga","Valsiga"]],
+["Mis on koori ülesanne massistseenides?","Anda toimuvale hinnanguid, kommenteerida",["Esitada sooloaariaid","Mängida avamängu","Kirjutada libretot"]],
+["Milliseid kunstiliike ooper ühendab?","Kirjandus, muusika, kujutav kunst, näitekunst, tants",["Ainult muusika ja tants","Ainult kirjandus ja muusika","Muusika ja film"]],
+["Kes oli esimene suurem ooperiloojaja ja alusepanija?","Claudio Monteverdi",["Giuseppe Verdi","Richard Wagner","Jacques Offenbach"]],
+["Keda tituleeritakse ooperikuningaks?","Giuseppe Verdit",["Claudio Monteverdit","Richard Wagnerit","Johann Straussi"]],
+["Kes oli ooperireformaator?","Richard Wagner",["Giuseppe Verdi","Franz Lehár","Emil Kálmán"]],
+["Kui pikad olid Wagneri ooperid tavaliselt?","3–4 tundi",["Umbes 30 minutit","1 tund","8–9 tundi"]],
+["Millal ja kus avati esimene ooperiteater?","1637, Veneetsias",["1600, Firenzes","1928, Tallinnas","1949, Pariisis"]],
+["Millal loodi Eesti esimene ooper?","1928",["1637","1949","1900"]],
+["Mis oli Eesti esimese ooperi nimi?","„Vikerlased“",["„Tormide rand“","„Lõbus lesk“","„Nibelungi sõrmus“"]],
+["Kes kirjutas Eesti esimese ooperi?","E. Aav",["G. Ernesaks","J. Strauss","F. Lehár"]],
+["Mis ooperi lõi G. Ernesaks 1949. aastal?","„Tormide rand“",["„Vikerlased“","„Nahkhiir“","„Carmen“"]],
+["Mis põimuvad operetis?","Laul, kõnedialoog ning orkestri mängu- ja tantsunumbrid",["Ainult laul","Ainult tants ja pantomiim","Ainult kõne ilma muusikata"]],
+["Mis on operetti peamised tunnused?","Romantilisus ja koomilisus",["Traagilisus ja süngus","Karmus ja ägedus","Pidulikkus ja ristiusk"]],
+["Milline lõpp on operetil enamasti?","Õnnelik lõpp",["Traagiline lõpp","Lõpp puudub","Alati kurb lõpp"]],
+["Kes oli Prantsusmaa tuntuim operetiheliloojaja?","Jacques Offenbach",["Johann Strauss noorem","Franz Lehár","Claudio Monteverdi"]],
+["Kes oli Viini operetitraditsiooni suurkuju?","Johann Strauss noorem",["Jacques Offenbach","Richard Wagner","Giuseppe Verdi"]],
+["Mida tõi Johann Strauss noorem operetti?","Viini valsi",["Marsi","Tšardaši","Galoppi"]],
+["Kes kirjutas operetti „Lõbus lesk“?","F. Lehár",["I. Kálmán","J. Offenbach","G. Verdi"]],
+["Millised heliloojad olid 19. sajandi lõpul tähtsad operetis?","F. Lehár ja I. Kálmán",["Verdi ja Wagner","Aav ja Ernesaks","Offenbach ja Monteverdi"]],
+["Mis tantse on operetile iseloomulikud?","Galopp, marss, tšardaš",["Ainult menuett","Ainult tango","Polonees ja gavott"]],
+["Mida tähendab operetis meloodiarikkus?","Viisid jäävad kergesti meelde",["Viisid on väga keerulised","Meloodiat pole üldse","Kõik laulud on aariad"]]
+];
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var app=document.getElementById("app"),t1=document.getElementById("t1"),t2=document.getElementById("t2"),t3=document.getElementById("t3"),t4=document.getElementById("t4"),t5=document.getElementById("t5");
+var best=0;try{best=+localStorage.getItem("ooper_best")||0}catch(e){}
+function tab(n){[t1,t2,t3,t4,t5].forEach(function(t,i){t.className=i+1==n?"on":""});[function(){quizStart(weak(10))},function(){cards(sh(D))},match,tf,cloze][n-1]();stat()}
+t1.onclick=function(){tab(1)};t2.onclick=function(){tab(2)};t3.onclick=function(){tab(3)};t4.onclick=function(){tab(4)};t5.onclick=function(){tab(5)};
+
+var Q,qi,score,wrong,streak;
+function quizStart(list){Q=list;qi=0;score=0;wrong=[];streak=0;quiz()}
+function quiz(){
+ if(qi>=Q.length)return done();
+ var d=Q[qi],o=sh([d[1]].concat(d[2]));
+ app.innerHTML='<div class="meta"><span>Küsimus '+(qi+1)+'/'+Q.length+'</span><span>🔥 '+streak+'</span></div><div class="bar"><i style="width:'+(qi/Q.length*100)+'%"></i></div><div class="q">'+d[0]+'</div><div class="opts" id="o"></div><div class="fb" id="fb"></div><div id="nx"></div>';
+ var box=document.getElementById("o");
+ o.forEach(function(t){var b=document.createElement("button");b.textContent=t;b.onclick=function(){pick(b,t,d)};box.appendChild(b)});
+}
+function pick(b,t,d){
+ var bs=document.querySelectorAll("#o button"),fb=document.getElementById("fb"),good=t===d[1];
+ bs.forEach(function(x){x.disabled=true;if(x.textContent===d[1])x.className="ok"});
+ rec(d,good);if(good){score++;streak++;fb.style.color="var(--ok)";fb.textContent=["Täpselt! ✅","Väga hea! 🎉","Nii ongi! 💪"][Math.floor(Math.random()*3)]}
+ else{streak=0;b.className="no shake";wrong.push(d);fb.style.color="var(--no)";fb.textContent="Õige vastus on märgitud rohelisega"}
+ document.getElementById("nx").innerHTML='<button class="p" style="width:100%" id="n">Edasi →</button>';
+ document.getElementById("n").onclick=function(){qi++;quiz()};
+}
+function done(){
+ var p=score/Q.length,g=p>=.9?5:p>=.75?4:p>=.5?3:p>=.3?2:1;
+ var pc=Math.round(p*100);if(pc>best){best=pc;try{localStorage.setItem("ooper_best",best)}catch(e){}}
+ var msg=g==5?"Viis! Oled valmis kontrolltööks 🏆":g==4?"Peaaegu viis, veel üks kordus!":"Korda veel – see tuleb!";
+ app.innerHTML='<div class="c mut">Tulemus: '+score+'/'+Q.length+' ('+pc+'%)</div><div class="big">'+g+'</div><p class="c"><b>'+msg+'</b></p><p class="c mut">Parim tulemus: '+best+'%</p><div class="opts" id="r"></div>';
+ var r=document.getElementById("r");if(g==5)boom();
+ if(wrong.length){var b=document.createElement("button");b.className="p";b.textContent="Korda vigu ("+wrong.length+")";b.onclick=function(){quizStart(sh(wrong))};r.appendChild(b)}
+ var a=document.createElement("button");a.className=wrong.length?"":"p";a.style.textAlign="center";a.textContent="Uus 10 küsimust";a.onclick=function(){quizStart(weak(10))};r.appendChild(a);
+ var c=document.createElement("button");c.style.textAlign="center";c.textContent="Kõik "+D.length+" küsimust";c.onclick=function(){quizStart(sh(D))};r.appendChild(c);
+}
+
+var C,ci,known;
+function cards(list){C=list;ci=0;known=0;card(false)}
+function card(back){
+ if(ci>=C.length){app.innerHTML='<div class="big">🎓</div><p class="c"><b>Läbi! Oskasid '+known+'/'+C.length+'</b></p><div class="opts"><button class="p" id="a">Uuesti</button></div>';document.getElementById("a").onclick=function(){cards(sh(D))};return}
+ var d=C[ci];
+ app.innerHTML='<div class="meta"><span>Kaart '+(ci+1)+'/'+C.length+'</span><span>Puuduta pööramiseks</span></div><div class="bar"><i style="width:'+(ci/C.length*100)+'%"></i></div><div class="flip'+(back?' back':'')+'" id="f">'+(back?d[1]:d[0])+'</div>'+(back?'<div class="row"><button id="no">Ei oska 😅</button><button id="yes">Oskan ✅</button></div>':'');
+ document.getElementById("f").onclick=function(){card(!back)};
+ if(back){document.getElementById("yes").onclick=function(){rec(d,true);known++;ci++;card(false)};document.getElementById("no").onclick=function(){rec(d,false);C.push(d);ci++;card(false)}}
+}
+function gr(p){return p>=.9?5:p>=.75?4:p>=.5?3:p>=.3?2:1}
+function boom(){var e=["🎉","🎭","⭐","🎶","🏆"];for(var i=0;i<28;i++){var s=document.createElement("span");s.className="cf";s.textContent=e[i%5];s.style.left=Math.random()*95+"vw";s.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(s);setTimeout(function(x){x.remove()}.bind(null,s),3600)}}
+function endScreen(title,sc,tot,again){var p=sc/tot,g=gr(p);app.innerHTML='<div class="c mut">'+title+': '+sc+'/'+tot+'</div><div class="big">'+g+'</div><p class="c"><b>'+(g==5?"Viis! Oled valmis kontrolltööks 🏆":g==4?"Peaaegu viis, veel üks kordus!":"Korda veel – see tuleb!")+'</b></p><div class="opts"><button class="p" id="ag">Uuesti</button></div>';document.getElementById("ag").onclick=again;if(g==5)boom()}
+
+var M=[["Monteverdi","Esimene suurem ooperiloojaja"],["Verdi","Ooperikuningas"],["Wagner","Ooperireformaator, 3–4 h oopereid"],["E. Aav","Eesti esimene ooper 1928"],["G. Ernesaks","„Tormide rand“ 1949"],["Offenbach","Prantsuse operett"],["J. Strauss noorem","Viini valss operetis"],["F. Lehár","„Lõbus lesk“"],["Aaria","Soololaul orkestri saatel"],["Retsitatiiv","Kõnelähedane laulmine"],["Intermezzo","Vaatustevaheline avamäng"],["Libreto","Ooperi / operetti tekst"],["1637","Esimene ooperiteater Veneetsias"],["Tšardaš","Operetile omane tants"],["Koor","Annab massistseenis hinnanguid"],["Operett","Romantiline ja koomiline, õnnelik lõpp"]];
+function match(){
+ var P=sh(M).slice(0,6),L=sh(P),R=sh(P),sel=null,left=P.length,miss=0;
+ app.innerHTML='<div class="meta"><span>Vali vasakult, siis paremalt</span><span id="mm">Vigu: 0</span></div><div class="bar"><i id="mb"></i></div><div class="pg"><div id="l"></div><div id="r2"></div></div>';
+ function mk(arr,id,side){arr.forEach(function(p){var b=document.createElement("button");b.textContent=p[side];b.onclick=function(){clk(b,p,side)};document.getElementById(id).appendChild(b)})}
+ function clk(b,p,side){
+  if(side==0){if(sel)sel.b.className="";sel={b:b,p:p};b.className="sel";return}
+  if(!sel)return;
+  if(sel.p===p){sel.b.className="ok";b.className="ok";sel.b.disabled=true;b.disabled=true;sel=null;left--;document.getElementById("mb").style.width=((P.length-left)/P.length*100)+"%";if(!left)setTimeout(function(){endScreen("Seostamine ("+miss+" viga)",Math.max(0,P.length-miss),P.length,match)},400)}
+  else{miss++;document.getElementById("mm").textContent="Vigu: "+miss;b.classList.add("shake");sel.b.className="";sel=null;setTimeout(function(){b.classList.remove("shake")},400)}
+ }
+ mk(L,"l",0);mk(R,"r2",1);
+}
+
+var T,n,sc,st;
+function tf(){T=sh(D).slice(0,15);n=0;sc=0;st=0;tfq()}
+function tfq(){
+ if(n>=T.length)return endScreen("Tõene/väär",sc,T.length,tf);
+ var d=T[n],tr=Math.random()<.5,a=tr?d[1]:d[2][Math.floor(Math.random()*3)];
+ app.innerHTML='<div class="meta"><span>'+(n+1)+'/'+T.length+'</span><span>🔥 '+st+'</span></div><div class="bar"><i style="width:'+(n/T.length*100)+'%"></i></div><div class="q">'+d[0]+'<br><span style="color:var(--ac)">'+a+'</span></div><div class="row" id="tb"><button id="bt">✅ Tõene</button><button id="bf">❌ Väär</button></div><div class="fb" id="fb"></div><div id="nx"></div>';
+ function ans(v){var ok=v===tr,fb=document.getElementById("fb");rec(d,ok);document.getElementById("bt").disabled=true;document.getElementById("bf").disabled=true;if(ok){sc++;st++;fb.style.color="var(--ok)";fb.textContent="Õige! 🎉"}else{st=0;fb.style.color="var(--no)";fb.textContent="Õige vastus: "+d[1]}document.getElementById("nx").innerHTML='<button class="p" style="width:100%" id="n">Edasi →</button>';document.getElementById("n").onclick=function(){n++;tfq()}}
+ document.getElementById("bt").onclick=function(){ans(true)};document.getElementById("bf").onclick=function(){ans(false)};
+}
+var S={};try{S=JSON.parse(localStorage.getItem("ooper_s"))||{}}catch(e){}
+function rec(d,ok){var s=S[d[0]]=S[d[0]]||[0,0];s[ok?0:1]++;try{localStorage.setItem("ooper_s",JSON.stringify(S))}catch(e){}stat()}
+function stat(){var m=0,w=0;D.forEach(function(d){var s=S[d[0]];if(s){if(s[0]>=2&&s[0]>s[1])m++;else if(s[1]>s[0])w++}});document.getElementById("sx").innerHTML='<span>🧠 Selge: '+m+'/'+D.length+'</span><span>⚠️ Nõrgad: '+w+'</span><span>🏅 Parim: '+best+'%</span>'}
+function weak(k){return D.map(function(d){var s=S[d[0]]||[0,0];return[d,(s[0]-2*s[1])+Math.random()*3]}).sort(function(a,b){return a[1]-b[1]}).slice(0,k).map(function(x){return x[0]})}
+
+var Z=[["Eesti esimene ooper „____“ loodi 1928. aastal.",["Vikerlased"]],["Ooperikuningaks tituleeritakse itaallast Giuseppe ____.",["Verdi"]],["Ooperireformaator ____ kirjutas 3–4 tunni pikkusi oopereid.",["Wagner"]],["Esimene suurem ooperiloojaja ja alusepanija oli Claudio ____.",["Monteverdi"]],["Esimene ooperiteater avati ____. aastal Veneetsias.",["1637"]],["Eesti esimese ooperi helilooja on E. ____.",["Aav"]],["1949. aastal lõi G. Ernesaks ooperi „____“ (kaks sõna).",["Tormide rand"]],["____ on kõnelähedane laulmine, mis järgib kõnerütmi.",["Retsitatiiv"]],["____ on orkestri saatel esitatav soololaul.",["Aaria"]],["____ on ooperi, operetti või muusikali tekst.",["Libreto"]],["Prantsusmaa tuntuim operetiheliloojaja oli Jacques ____.",["Offenbach"]],["Johann ____ noorem tõi operetti Viini valsi.",["Strauss"]],["Operetti „Lõbus lesk“ kirjutas F. ____.",["Lehár"]],["Operetile iseloomulik tants on galopp, marss ja ____.",["Tšardaš","Csárdás"]],["Ooperite vaatuste vahel olevad instrumentaalsed avamängud on ____.",["Intermezzo"]],["Operetil on enamasti ____ lõpp.",["Õnnelik"]],["Ooperi teksti kirjutavat luuletajat nimetatakse ____.",["Libretist"]]];
+function nz(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim()}
+var Zl,zi,zs;
+function cloze(){Zl=sh(Z).slice(0,10);zi=0;zs=0;zq()}
+function zq(){
+ if(zi>=Zl.length)return endScreen("Kirjutamine",zs,Zl.length,cloze);
+ var z=Zl[zi],fin=false;
+ app.innerHTML='<div class="meta"><span>'+(zi+1)+'/'+Zl.length+'</span><span>Kirjuta puuduv sõna</span></div><div class="bar"><i style="width:'+(zi/Zl.length*100)+'%"></i></div><div class="q">'+z[0]+'</div><input id="zi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Sinu vastus…"><div class="row" style="margin-top:10px"><button id="hn">💡 Vihje</button><button class="p" id="ck">Kontrolli</button></div><div class="fb" id="fb"></div><div id="nx"></div>';
+ var inp=document.getElementById("zi"),fb=document.getElementById("fb");
+ inp.focus();
+ document.getElementById("hn").onclick=function(){fb.style.color="var(--mut)";fb.textContent="Algab tähega „"+z[1][0][0]+"“, "+z[1][0].length+" tähemärki"};
+ function chk(){if(fin)return;fin=true;var ok=z[1].some(function(a){return nz(a)===nz(inp.value)});inp.disabled=true;if(ok){zs++;fb.style.color="var(--ok)";fb.textContent="Õige! ✅"}else{fb.style.color="var(--no)";fb.textContent="Õige vastus: "+z[1][0]}document.getElementById("nx").innerHTML='<button class="p" style="width:100%" id="n">Edasi →</button>';document.getElementById("n").onclick=function(){zi++;zq()}}
+ document.getElementById("ck").onclick=chk;
+ inp.onkeydown=function(e){if(e.key==="Enter")fin?document.getElementById("n").click():chk()};
+}
+tab(1);
+</script>
+</body>
+</html>
